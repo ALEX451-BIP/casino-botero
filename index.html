@@ -895,7 +895,18 @@ whenReady(function(){mascotMount(document.querySelector(&#x27;.hero&#x27;),{id:&
 (function(){if(!(&#x27;IntersectionObserver&#x27; in window))return;var io=new IntersectionObserver(function(es){es.forEach(function(e){e.target.classList.toggle(&#x27;live&#x27;,e.isIntersecting)})},{rootMargin:&#x27;80px&#x27;});
 function go(){document.querySelectorAll(&#x27;.tile:not([data-io])&#x27;).forEach(function(t){t.dataset.io=1;t.style.setProperty(&#x27;--d&#x27;,(-(Math.random()*3)).toFixed(2)+&#x27;s&#x27;);io.observe(t);t.addEventListener(&#x27;pointermove&#x27;,function(e){var r=t.getBoundingClientRect();t.style.setProperty(&#x27;--ry&#x27;,((e.clientX-r.left)/r.width-.5)*14+&#x27;deg&#x27;);t.style.setProperty(&#x27;--rx&#x27;,(.5-(e.clientY-r.top)/r.height)*14+&#x27;deg&#x27;)});t.addEventListener(&#x27;pointerleave&#x27;,function(){t.style.setProperty(&#x27;--rx&#x27;,&#x27;0deg&#x27;);t.style.setProperty(&#x27;--ry&#x27;,&#x27;0deg&#x27;)})})}
 var q=0;new MutationObserver(function(){cancelAnimationFrame(q);q=requestAnimationFrame(go)}).observe(document.body,{childList:true,subtree:true});go()})();
-if(window.CasinoDB){CasinoDB.pull(KEY,function(){load();render();});CasinoDB.pull(HK_,function(){render();});CasinoDB.pull(HS_,function(){render();});}
+if(window.CasinoDB){
+  CasinoDB.pull(KEY,function(){
+    load();
+    try{
+      var local=localStorage.getItem(KEY);
+      if(local && db && db.acc && Object.keys(db.acc).length>0){ CasinoDB.push(KEY); }
+    }catch(e){}
+    render();
+  });
+  CasinoDB.pull(HK_,function(){render();});
+  CasinoDB.pull(HS_,function(){render();});
+}
 &lt;/script&gt;&lt;/body&gt;&lt;/html&gt;"></iframe>
 <iframe class="app" id="a2" hidden loading="lazy" title="Casino Botero" srcdoc="&lt;!DOCTYPE html&gt;
 &lt;!-- saved from url=(0092)https://a4b66ffb-97ce-47a4-8b7f-146b93357bb9.frame.claudeusercontent.com/_f/1796172925-4f41/ --&gt;
