@@ -37,7 +37,7 @@ footer{font-size:11px;color:#a89888;text-align:center;padding:5px 10px;backgroun
 <script>
 (function(){
   var cfg={apiKey:"AIzaSyBqWMGTraqPEvUEgejRJ20Ey4FaVPo7mjY",authDomain:"kiosco-8ae45.firebaseapp.com",databaseURL:"https://kiosco-8ae45-default-rtdb.firebaseio.com",projectId:"kiosco-8ae45",storageBucket:"kiosco-8ae45.firebasestorage.app",messagingSenderId:"635558725301",appId:"1:635558725301:web:8a399c734ad518ea5da0fc"};
-  var basePath='/casino_virtual/state';
+  var basePath='/kioscoProData/_casino_state';
   var ready=null, db=null, authed=false;
   function init(){
     if(ready) return ready;
@@ -46,9 +46,10 @@ footer{font-size:11px;color:#a89888;text-align:center;padding:5px 10px;backgroun
         if(!window.firebase){resolve(false);return;}
         if(!firebase.apps.length) firebase.initializeApp(cfg);
         db=firebase.database();
-        firebase.auth().onAuthStateChanged(function(u){ authed=!!u; if(u) resolve(true); });
-        firebase.auth().signInAnonymously().catch(function(e){ console.warn('casino fb auth',e); resolve(false); });
-        setTimeout(function(){ resolve(!!authed); }, 6000);
+        // DB lista: resolver ya (la ruta es publica). Auth anonima en background.
+        resolve(true);
+        firebase.auth().onAuthStateChanged(function(u){ authed=!!u; });
+        firebase.auth().signInAnonymously().catch(function(e){ console.warn('casino fb auth (no bloquea)',e); });
       }catch(e){ console.warn('casino fb init',e); resolve(false); }
     });
     return ready;
